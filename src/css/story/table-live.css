@@ -1,6 +1,3 @@
-/* 跨站翻面（V1 ⇄ V2，同網域不同頁）：瀏覽器在兩頁之間做淡入淡出，不會出現空白／黑畫面。不支援的瀏覽器就是一般換頁。 */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
 /* 自動產生，請勿手改：scripts/build-story-table-live.py。擋住 story.css 的 .story-shell button 洩漏（只給 story-table-live.html，須排在 table-map.css 之後）。 */
 .story-shell.story-shell button.tbl-station.tbl-station,.story-shell.story-shell button.tbl-latch.tbl-latch{box-shadow:none;text-align:center;border-width:0;padding:0}
 .story-shell.story-shell button.tbl-station{background:url('../../../assets/story/table/station-locked-normal.webp') center/100% 100% no-repeat}
