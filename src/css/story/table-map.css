@@ -1,0 +1,245 @@
+/* STORY-TABLE (2026-12-10d): hand-painted tabletop presentation; recessed channels, nodes use the painted normal-node disc (flat inlaid = everything else, hole cut through the painted disc = current task, its battle flag stands in the hole).
+   No artificial CSS rings or distorted stretching over the hand-painted sprites; full-size pawns everywhere, permanently visible latch, crisp inlaid brass tracks. */
+.tbl-scroll{--tbl-wood-a:#4a3220;--tbl-wood-b:#3f2b1b;--tbl-wood-c:#573b26;--tbl-hi:#ffffff14;
+ position:relative;overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:smooth;padding:var(--nd-sp-24) var(--nd-sp-16);perspective:2400px;
+ background:radial-gradient(60% 55% at 12% 0%,var(--nd-gold-a10),transparent 70%),radial-gradient(60% 55% at 88% 0%,var(--nd-gold-a08),transparent 70%),linear-gradient(180deg,#0c0d10,var(--nd-surface));
+ border-radius:var(--nd-r-14)}
+.tbl-scroll[data-scrollable=true]::after{content:"← 左右滑動查看桌盤 →";position:sticky;left:0;display:block;width:max-content;margin:var(--nd-sp-8) auto 0;padding:var(--nd-sp-4) var(--nd-sp-12);border-radius:var(--nd-r-pill);background:#120e08cc;border:1px solid var(--nd-gold-line);font-size:var(--nd-fs-11);letter-spacing:.08em;color:var(--nd-gold-dim);pointer-events:none}
+.tbl-scroll.is-flipping{overflow:visible}
+.tbl-table{position:relative;width:min(100%,1320px);min-width:880px;margin:0 auto;aspect-ratio:16/9;transform-style:preserve-3d}
+.tbl-face{position:absolute;inset:0;container-type:inline-size;border-radius:.8cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:#1a120b center/100% 100% no-repeat;box-shadow:0 2.4cqw 4.4cqw #000c}
+.tbl-face[data-face=main]{background-image:url('../../../assets/story/table/table-main.webp')}
+.tbl-face[data-face=seq]{background-image:url('../../../assets/story/table/table-seq.webp')}
+.tbl-back{transform:rotateY(180deg);filter:brightness(.92)}
+.tbl-back .tbl-station{pointer-events:none}
+.tbl-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+/* ---------- Recessed channels cut into the felt (never coloured: dark cut, lit lip lower-right, shade on the upper-left wall) ---------- */
+.tbl-link polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* light from the upper-left lamp: far (upper/left) wall in shade, floor brightens toward the lower-right lip, a hairline catches light on that lip */
+.tbl-link .l-ao{stroke:#010603;stroke-opacity:.3;stroke-width:1.75}
+.tbl-link .l-cast{stroke:#c4d79c;stroke-opacity:.3;stroke-width:.3;transform:translate(.4px,.5px)}
+.tbl-link .l-groove{stroke:#010302;stroke-opacity:1;stroke-width:1.2}
+.tbl-link .l-hi{stroke:#000;stroke-opacity:.95;stroke-width:.6;transform:translate(-.26px,-.32px)}
+.tbl-link .l-floor{stroke:#0a1a10;stroke-opacity:.85;stroke-width:.46;transform:translate(.27px,.33px)}
+.tbl-link .l-lit{stroke:#1d3a27;stroke-opacity:.6;stroke-width:.2;transform:translate(.4px,.48px)}
+.tbl-link .l-rail{display:none}
+
+/* ---------- Stations: preserve the hand-painted sprite proportions, sized cleanly so full-size pawns stand on them ---------- */
+.tbl-station{--w:5.8cqw;--d:var(--depth,1);position:absolute;z-index:20;width:var(--w);height:var(--w);padding:0;border:0;border-radius:var(--nd-r-round);
+ transform:translate(-50%,-50%) scale(var(--d));
+ background:url('../../../assets/story/table/station-locked-normal.webp') center/100% 100% no-repeat;color:var(--nd-parchment);font:inherit;cursor:pointer;
+ display:grid;place-items:center;filter:drop-shadow(.2cqw .35cqw .4cqw #000a);transition:transform .2s,filter .2s}
+.tbl-station[data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-normal.webp');animation:tbl-breathe 2.6s ease-in-out infinite}
+.tbl-station[data-state=done]{background-image:url('../../../assets/story/table/station-done-normal.webp')}
+.tbl-station[data-kind=hub]{--w:14.6cqw;background-image:url('../../../assets/story/table/station-locked-hub.webp')}
+.tbl-station[data-kind=hub][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-hub.webp')}
+.tbl-station[data-kind=hub][data-state=done]{background-image:url('../../../assets/story/table/station-done-hub.webp')}
+.tbl-station[data-kind=coin]{--w:14.6cqw;background-image:url('../../../assets/story/table/station-locked-coin.webp')}
+.tbl-station[data-kind=coin][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-coin.webp')}
+.tbl-station[data-kind=coin][data-state=done]{background-image:url('../../../assets/story/table/station-done-coin.webp')}
+.tbl-station[data-kind=coin][data-state=done][data-ending=night]{background-image:url('../../../assets/story/table/station-done-coin-night.webp')}
+
+
+/* the shared story button frame (border-image, !important) must never draw a square frame around a node */
+button.tbl-station.tbl-station.tbl-station.tbl-station.tbl-station.tbl-station{border:0!important;border-image:none!important;border-radius:var(--nd-r-round);box-shadow:none;min-height:0;padding:0;margin:0;outline:0}
+.tbl-seal{font-style:normal;font-weight:700;font-size:var(--nd-fs-13);letter-spacing:.02em;text-shadow:0 1px 2px #000,0 0 5px #000;pointer-events:none}
+.tbl-station[data-kind=hub] .tbl-seal,.tbl-station[data-kind=coin] .tbl-seal{display:none}
+.tbl-station[data-state=locked],.tbl-station[data-state=sealed],.tbl-station[aria-disabled=true]{cursor:not-allowed}
+.tbl-station[data-state=locked].is-nudge{animation:tbl-station-nudge .4s}
+.tbl-station:not([aria-disabled=true]):not(:disabled):hover,.tbl-station:focus-visible{transform:translate(-50%,-50%) scale(calc(var(--d) * 1.08));z-index:35;outline:0;filter:brightness(1.12) drop-shadow(.2cqw .35cqw .4cqw #000a) drop-shadow(0 0 1cqw var(--nd-gold-a70))}
+.tbl-station[aria-disabled=true]:focus-visible{transform:translate(-50%,-50%) scale(calc(var(--d) * 1.05));outline:.2cqw solid var(--nd-gold-line);outline-offset:.15cqw}
+
+
+/* ---------- Pawns: full-size everywhere (no shrinking at convergence), Y-sorted, grounded contact shadow ---------- */
+.tbl-pawn{--pw:6.6cqw;--d:var(--depth,1);position:absolute;z-index:100;left:0;top:0;width:var(--pw);height:calc(var(--pw)*1.5);pointer-events:none;
+ transform-origin:50% 84%;scale:1.1025;/* 2026-12-11 人偶放大 5% ×2（共 +10.25%），底緣靠下對齊洞口 */
+ transform:translate(calc(-50% + var(--dx,0cqw)),calc(-81.6% + var(--dy,0cqw))) scale(var(--d));
+ transition:left var(--ms,.9s) linear,top var(--ms,.9s) linear,transform .6s ease}
+.tbl-pawn-face{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.tbl-pawn::before{content:"";position:absolute;left:20%;right:20%;top:6%;bottom:8%;pointer-events:auto;cursor:pointer}
+.tbl-pawn:focus-visible{outline:0}.tbl-pawn:focus-visible .tbl-pawn-face{filter:drop-shadow(0 0 .5cqw var(--nd-gold-a70)) drop-shadow(0 0 .2cqw var(--nd-gold-hi))}
+.tbl-pawn[data-pawn=assassin] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-assassin-base.webp')}
+.tbl-pawn[data-pawn=swordsman] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-swordsman-base.webp')}
+.tbl-pawn[data-pawn=tank] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-tank-base.webp')}
+.tbl-pawn[data-pawn=gunner] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-gunner-base.webp')}
+.tbl-pawn[data-pawn=assassin][data-skin=origin] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-assassin-origin.webp')}
+.tbl-pawn[data-pawn=swordsman][data-skin=origin] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-swordsman-origin.webp')}
+.tbl-pawn[data-pawn=tank][data-skin=origin] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-tank-origin.webp')}
+.tbl-pawn[data-pawn=gunner][data-skin=origin] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-gunner-origin.webp')}
+.tbl-pawn[data-pawn=seq] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-seq.webp?v=lv3')}
+.tbl-pawn[data-pawn=shuo] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-seq-shuo.webp?v=lv2')}
+/* ART-169 人偶造型（尚未接邏輯：待路線 hook） */
+.tbl-pawn[data-pawn=serson] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-serson-base.webp?v=a169')}
+.tbl-pawn[data-pawn=serson-wheelchair] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-serson-wheelchair.webp?v=a169')}
+.tbl-pawn[data-pawn=serson-mecha] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-serson-mecha.webp?v=a169')}
+.tbl-pawn[data-pawn=serson-cyber] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-serson-cyber.webp?v=a169')}
+.tbl-pawn[data-pawn=eve2] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-eve2.webp?v=a169')}
+.tbl-pawn[data-pawn=seq-mecha] .tbl-pawn-face{background-image:url('../../../assets/story/table/pawn-seq-mecha.webp?v=a169')}
+.tbl-pawn::after{content:"";position:absolute;left:53%;top:87%;width:calc(var(--pw)*.88);height:calc(var(--pw)*.42);transform:translate(-50%,-50%);border-radius:var(--nd-r-round);background:radial-gradient(ellipse,#000c 0%,#0006 50%,transparent 76%);z-index:-1}
+/* pawns glide along the channels at constant speed (no hopping) */
+
+/* ---------- Nodes: the painted normal-node disc (station-locked-normal) everywhere. Flat = the disc itself, set flush into the table.
+   Current task = the disc lid drops away and the SAME painted rim stays (mask), so the hole is cut through the real art; the battle flag stands in it
+   (flag base = hole size). Art ellipse inside its 256 box: 75.8% wide, 60.6% tall, centre (50%, 49.8%). ---------- */
+.tbl-station[data-rig],.tbl-pad{--art:url('../../../assets/story/table/station-locked-normal.webp');--art-rim:url('../../../assets/story/table/station-locked-normal.webp');--h:.95;--hw:calc(var(--w) * .758 * var(--h));--hh:calc(var(--w) * .606 * var(--h));--fw:calc(var(--w) * 1.142)}
+.tbl-pit{position:absolute;inset:0;pointer-events:none}
+.tbl-floor{position:absolute;left:50%;top:49.8%;width:var(--hw);height:var(--hh);transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(ellipse 85% 85% at 46% 62%,#1b140d 0%,#060302 62%,#020101 100%);box-shadow:inset .45cqw .65cqw .7cqw #000,inset -.12cqw -.18cqw .25cqw #e5c47b30}
+.tbl-rim,.tbl-lid{position:absolute;inset:0;background:var(--art) center/100% 100% no-repeat}
+.tbl-rim{background-image:var(--art-rim)}
+/* finished ordinary nodes wear the lit gold-star disc */
+.tbl-station[data-rig][data-state=done]{--art:url('../../../assets/story/table/station-done-normal.webp')}
+.tbl-rim{-webkit-mask:radial-gradient(ellipse calc(var(--h) * 37.9%) calc(var(--h) * 30.3%) at 50% 49.8%,transparent 0 97%,#000 100%);mask:radial-gradient(ellipse calc(var(--h) * 37.9%) calc(var(--h) * 30.3%) at 50% 49.8%,transparent 0 97%,#000 100%)}
+.tbl-lid{transform-origin:50% 55%;transition:opacity .3s ease,transform .5s cubic-bezier(.3,1.25,.5,1),filter .4s ease}
+.tbl-station[data-rig]:not(.is-flat) .tbl-lid,.tbl-pad:not(.is-flat) .tbl-lid{opacity:0;transform:translateY(.7cqw) scale(.86);filter:brightness(.45)}
+/* a node with a flag raised or a figurine standing on it has NO disc / rim / floor underneath: the flag or figurine base itself is the node (same size) */
+.tbl-rim{display:none}
+.tbl-floor{transition:opacity .3s ease}
+.is-flat>.tbl-pit>.tbl-floor{opacity:0}
+.tbl-nofx .tbl-floor{transition:none}
+/* the recess keeps only its shadow (no floor art): dark wall on the upper-left, faint lip on the lower-right, felt shows through */
+.tbl-floor{width:calc(var(--w) * .758 + .46cqw);height:calc(var(--w) * .606 + .38cqw);top:50.2%;background:radial-gradient(ellipse 80% 80% at 66% 70%,#17100a 0%,#050302 58%,#000 100%);box-shadow:inset .4cqw .55cqw .5cqw #000,inset .05cqw .07cqw .12cqw #000,inset -.1cqw -.14cqw .14cqw #e5c47b26,0 0 .16cqw .02cqw #000a,.06cqw .1cqw .1cqw #e5c47b2e}
+.tbl-nofx .tbl-lid,.tbl-nofx .tbl-flag{transition:none}
+.tbl-station[data-rig]{filter:none;background-image:none;animation:none}
+.tbl-station[data-rig][data-state]:not(:hover){filter:none}
+.tbl-station[data-rig] .tbl-seal{display:none}
+.tbl-station[data-rig]:not([aria-disabled=true]):not(:disabled):hover,.tbl-station[data-rig]:focus-visible{filter:brightness(1.14)}
+/* the hole is cut into the table: hover/focus never scales it (only a light brighten) */
+.tbl-station[data-rig]:not([aria-disabled=true]):not(:disabled):hover,.tbl-station[data-rig]:focus-visible,.tbl-station[data-rig][aria-disabled=true]:focus-visible{transform:translate(-50%,-50%) scale(var(--d));outline:0}
+.tbl-station[data-rig].tbl-just-opened,.tbl-station[data-rig].tbl-just-done{animation:none}
+.tbl-pad{--w:5.8cqw;position:absolute;z-index:19;width:var(--w);height:var(--w);transform:translate(-50%,-50%) scale(var(--depth,1));pointer-events:none}
+/* the battle flag: the painted flag sprite; it only shows above the table plane (clip cuts it at the lower edge of the hole), so it rises out of / sinks into the hole */
+.tbl-flagclip{position:absolute;inset:0;pointer-events:none;z-index:3;clip-path:inset(-260% -60% calc(var(--w) * .199) -60%)}
+.tbl-flag{position:absolute;left:50%;top:49.8%;width:var(--fw);height:calc(var(--fw) * 1.5);background:center/100% 100% no-repeat;transform:translate(-47.8%,25.3%);transform-origin:50% 98%;scale:1.05;/* 2026-12-11 旗子放大 5%，以旗座為錨 */transition:transform 1.1s cubic-bezier(.45,0,.4,1)}
+.tbl-flag[data-flag=assassin]{background-image:url('../../../assets/story/table/flag-assassin.webp')}
+.tbl-flag[data-flag=swordsman]{background-image:url('../../../assets/story/table/flag-swordsman.webp?v=lv2')}
+.tbl-flag[data-flag=tank]{background-image:url('../../../assets/story/table/flag-tank.webp')}
+.tbl-flag[data-flag=gunner]{background-image:url('../../../assets/story/table/flag-gunner.webp')}
+.tbl-flag[data-flag=seq]{background-image:url('../../../assets/story/table/flag-seq.webp?v=lv2')}
+.tbl-flag[data-flag=party]{background-image:url('../../../assets/story/table/flag-party.webp?v=lv2')}/* placeholder copy of flag-seq until ART-167 F-01 */
+.tbl-flag[data-flag=shuo]{background-image:url('../../../assets/story/table/flag-shuo.webp?v=lv2')}/* placeholder copy of flag-seq until ART-167 F-03 */
+.tbl-flag[data-flag=serson]{background-image:url('../../../assets/story/table/flag-serson.webp?v=a169')}
+.tbl-flag[data-flag=eve2]{background-image:url('../../../assets/story/table/flag-eve2.webp?v=a169')}
+.tbl-station[data-rig]:is([data-state=open],.tbl-sink):not(.is-flat):not(.tbl-flagdown) .tbl-flag{transform:translate(-47.8%,-74.2%);transition-delay:.35s}
+
+/* ---------- Permanently visible brass latch button on the near rail's socket (x 91.7%, y 88.3%) ---------- */
+.tbl-latch{--lw:5.63cqw;position:absolute;z-index:1150;left:89.3%;top:77.6%;width:var(--lw);height:var(--lw);margin:calc(var(--lw)/-2) 0 0 calc(var(--lw)/-2);cursor:pointer;outline:0;border-radius:var(--nd-r-round);
+ background:url('../../../assets/story/table/latch-ready.webp') center/100% 100% no-repeat;filter:drop-shadow(.2cqw .3cqw .4cqw #000a);transition:filter .2s}
+.tbl-latch i{display:none}
+.tbl-latch[data-state=locked],.tbl-latch[data-state=hidden]{background-image:url('../../../assets/story/table/latch-pressed.webp');filter:brightness(.68) saturate(.7) drop-shadow(.2cqw .3cqw .4cqw #000a);cursor:not-allowed}
+.tbl-latch[data-state=locked]:hover,.tbl-latch[data-state=locked]:focus-visible{filter:brightness(.8) saturate(.8) drop-shadow(.2cqw .3cqw .4cqw #000a)}
+.tbl-latch[data-state=back]{background-image:url('../../../assets/story/table/latch-seq.webp')}
+.tbl-latch[data-state=ready]{animation:tbl-latch-glow 2.4s ease-in-out infinite}
+.tbl-latch:hover:not([data-state=locked]):not([data-state=hidden]),.tbl-latch:focus-visible:not([data-state=locked]):not([data-state=hidden]){filter:brightness(1.12) drop-shadow(.2cqw .3cqw .4cqw #000a)}
+.tbl-latch:focus-visible{outline:.25cqw solid var(--nd-gold-a70);outline-offset:.1cqw}
+.tbl-latch.is-pressed,.tbl-latch.is-pressed[data-state]{animation:none;background-image:url('../../../assets/story/table/latch-pressed.webp')}
+.tbl-latch.is-nudge{animation:tbl-nudge .4s}
+.tbl-latch.is-waking{animation:tbl-latch-wake 1.4s ease-out 2}
+
+/* ---------- Ritual & feedback layers ---------- */
+.tbl-dim{position:absolute;inset:0;z-index:30;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(ellipse 36cqw 26cqw at var(--p1x,44%) var(--p1y,51%),transparent 22%,#000b 100%)}
+.is-ritual .tbl-dim{opacity:1}
+.is-ritual .tbl-station[data-station=P1]{z-index:45}
+/* a raised flag always draws above the neighbouring nodes its cloth reaches over */
+.tbl-station[data-state=open],.tbl-station.tbl-sink{z-index:30}
+.tbl-station.tbl-just-opened{animation:tbl-unseal 1.6s ease-out 2}
+.tbl-station.tbl-just-done{animation:tbl-stamp .8s ease-out}
+.tbl-burst{position:absolute;z-index:42;width:0;height:0;pointer-events:none;transform:scaleY(.76)}
+.tbl-burst i{position:absolute;left:0;top:0;width:6cqw;height:6cqw;border-radius:var(--nd-r-round);border:.3cqw solid var(--nd-gold-hi);transform:translate(-50%,-50%) scale(.3);opacity:0}
+.tbl-burst.is-on i{animation:tbl-ring 1.8s ease-out both}.tbl-burst.is-on i:nth-child(2){animation-delay:.3s}.tbl-burst.is-on i:nth-child(3){animation-delay:.6s}
+
+/* table-level motion */
+.tbl-table.is-shaking{animation:tbl-shake .65s linear}
+.tbl-table.is-turning[data-turn=fwd]{animation:tbl-turn-fwd 1.5s cubic-bezier(.5,0,.2,1) forwards}
+.tbl-table.is-turning[data-turn=back]{animation:tbl-turn-back 1.5s cubic-bezier(.5,0,.2,1) forwards}
+.tbl-table.is-settle{animation:tbl-settle 1s ease-out}
+.tbl-table.is-settle .tbl-pawn{animation:tbl-drop .7s cubic-bezier(.3,1.3,.5,1) .5s both}
+
+@keyframes tbl-march{to{stroke-dashoffset:-5.6}}
+@keyframes tbl-breathe{0%,100%{filter:drop-shadow(.2cqw .35cqw .4cqw #000a) drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(.2cqw .35cqw .4cqw #000a) drop-shadow(0 0 1.3cqw var(--nd-gold-a70))}}
+@keyframes tbl-latch-glow{0%,100%{filter:drop-shadow(.2cqw .3cqw .4cqw #000a) drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(.2cqw .3cqw .4cqw #000a) drop-shadow(0 0 1.6cqw var(--nd-gold-a70))}}
+@keyframes tbl-latch-wake{0%{filter:brightness(1)}30%{filter:brightness(1.7);transform:scale(1.08)}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes tbl-nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-.35cqw)}75%{transform:translateX(.35cqw)}}
+@keyframes tbl-station-nudge{0%,100%{transform:translate(-50%,-50%) scale(var(--d))}25%{transform:translate(calc(-50% - .35cqw),-50%) scale(var(--d))}75%{transform:translate(calc(-50% + .35cqw),-50%) scale(var(--d))}}
+@keyframes tbl-unseal{0%{filter:brightness(.8)}40%{filter:brightness(1.8);transform:translate(-50%,-50%) scale(calc(var(--d) * 1.2))}100%{filter:brightness(1);transform:translate(-50%,-50%) scale(var(--d))}}
+@keyframes tbl-stamp{0%{transform:translate(-50%,-50%) scale(calc(var(--d) * 1.25))}100%{transform:translate(-50%,-50%) scale(var(--d))}}
+@keyframes tbl-ring{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(4.2)}}
+@keyframes tbl-shake{0%,100%{transform:translate(0,0)}10%{transform:translate(-.5cqw,.2cqw) rotate(-.25deg)}25%{transform:translate(.5cqw,-.2cqw) rotate(.25deg)}40%{transform:translate(-.4cqw,.2cqw) rotate(-.2deg)}55%{transform:translate(.4cqw,0) rotate(.2deg)}75%{transform:translate(-.2cqw,0)}}
+@keyframes tbl-turn-fwd{0%{transform:rotateY(0)}45%{transform:translateZ(160px) rotateY(88deg) scale(1.02)}100%{transform:rotateY(180deg)}}
+@keyframes tbl-turn-back{0%{transform:rotateY(0)}45%{transform:translateZ(160px) rotateY(-88deg) scale(1.02)}100%{transform:rotateY(-180deg)}}
+@keyframes tbl-settle{0%{transform:scale(1.03) rotateX(2deg);filter:brightness(1.15)}100%{transform:none;filter:none}}
+/* hub turn-over (revolving stage): the old face goes down behind the table edge, the other face comes up carrying the figurines */
+.tbl-station[data-kind=hub].tbl-hubflip-on{background-image:none!important;perspective:70cqw;z-index:46}
+.tbl-station[data-kind=coin].tbl-hubflip-on{background-image:none!important;perspective:70cqw;z-index:46}
+.tbl-station[data-kind=hub] .hf{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;animation:tbl-hubflip 2s both}
+.tbl-station[data-kind=coin] .hf{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;animation:tbl-hubflip 2s both}
+.tbl-station[data-kind=hub] .hf i{position:absolute;inset:0;background-position:center;background-size:100% 100%;background-repeat:no-repeat;backface-visibility:hidden}
+.tbl-station[data-kind=coin] .hf i{position:absolute;inset:0;background-position:center;background-size:100% 100%;background-repeat:no-repeat;backface-visibility:hidden}
+.tbl-station[data-kind=hub] .hf-a{background-image:url('../../../assets/story/table/station-unlocked-hub.webp')}
+.tbl-station[data-kind=coin] .hf-a{background-image:url('../../../assets/story/table/station-unlocked-coin.webp')}
+.tbl-station[data-kind=hub] .hf-b{background-image:url('../../../assets/story/table/station-done-hub.webp');transform:rotateX(180deg)}
+.tbl-station[data-kind=coin] .hf-b{background-image:url('../../../assets/story/table/station-done-coin.webp');transform:rotateX(180deg)}
+.tbl-station[data-kind=hub] .hf-e{background-image:url('../../../assets/story/table/station-unlocked-hub.webp');backface-visibility:visible;filter:brightness(.42) saturate(.7);transform:translateZ(calc(var(--k) * -.3cqw))}
+.tbl-station[data-kind=coin] .hf-e{background-image:url('../../../assets/story/table/station-unlocked-coin.webp');backface-visibility:visible;filter:brightness(.42) saturate(.7);transform:translateZ(calc(var(--k) * -.3cqw))}
+.tbl-station[data-kind=hub] .hf-sh{position:absolute;left:6%;right:6%;top:26%;bottom:0;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 55%,#000c 0,#0008 45%,#0000 100%);pointer-events:none;animation:tbl-hubsh 2s both}
+.tbl-station[data-kind=coin][data-ending=night] .hf-b{background-image:url('../../../assets/story/table/station-done-coin-night.webp')}
+.tbl-station[data-kind=coin] .hf-sh{position:absolute;left:6%;right:6%;top:26%;bottom:0;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 55%,#000c 0,#0008 45%,#0000 100%);pointer-events:none;animation:tbl-hubsh 2s both}
+.tbl-pawn.tbl-pawn-gone{visibility:hidden}
+/* sinking / rising through the hole: the node's elliptical opening is a fixed mask (upper half-plane + the ellipse), so the figurine disappears behind the NEAR lip along a curved edge, not a flat cut */
+@property --sk{syntax:'<length>';inherits:false;initial-value:0px}
+.tbl-pawn.tbl-pawn-sinking,.tbl-pawn.tbl-pawn-rise{translate:0 var(--sk);
+ -webkit-mask-image:radial-gradient(ellipse 2.5cqw 2cqw at 50% 81.6%,#000 99%,#0000 100%),linear-gradient(#000,#000);mask-image:radial-gradient(ellipse 2.5cqw 2cqw at 50% 81.6%,#000 99%,#0000 100%),linear-gradient(#000,#000);
+ -webkit-mask-size:100% 100%,100% 81.6%;mask-size:100% 100%,100% 81.6%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ -webkit-mask-position:0 calc(var(--sk) * -1),0 calc(var(--sk) * -1);mask-position:0 calc(var(--sk) * -1),0 calc(var(--sk) * -1)}
+.tbl-pawn.tbl-pawn-sinking{animation:tbl-pawn-sink .95s cubic-bezier(.45,0,.7,.5) both}
+.tbl-pawn.tbl-pawn-rise{animation:tbl-pawn-rise .8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes tbl-hubflip{0%{transform:translateZ(0) rotateX(0deg)}20%{transform:translateZ(5cqw) rotateX(0deg)}80%{transform:translateZ(5cqw) rotateX(180deg)}100%{transform:translateZ(0) rotateX(180deg)}}
+@keyframes tbl-hubsh{0%{opacity:0;transform:scale(1)}20%{opacity:.85;transform:scale(1.06)}50%{opacity:.35;transform:scale(.8,.5)}80%{opacity:.8;transform:scale(1.06)}100%{opacity:0;transform:scale(1)}}
+@keyframes tbl-pawn-sink{0%{--sk:0px}100%{--sk:calc(var(--pw) * 1.6)}}
+@keyframes tbl-pawn-rise{0%{--sk:calc(var(--pw) * 1.6)}100%{--sk:0px}}
+@keyframes tbl-drop{0%{opacity:0;translate:0 -4cqw}100%{opacity:1;translate:0 0}}
+
+@media (prefers-reduced-motion:reduce){
+ .tbl-scroll{scroll-behavior:auto}
+ .tbl-station[data-state=open],.tbl-link[data-state=open] .l-rail,.tbl-link[data-state=open] .l-hi,.tbl-latch[data-state=ready],.tbl-burst.is-on i,.tbl-station.tbl-just-opened,.tbl-station.tbl-just-done,.tbl-table.is-shaking,.tbl-table.is-turning,.tbl-table.is-settle,.tbl-table.is-settle .tbl-pawn{animation:none}
+ .tbl-pawn,.tbl-lid,.tbl-flag{transition:none}
+}
+
+
+.tbl-station[data-station=K3],.tbl-station[data-station=K4]{pointer-events:none}/* K3＝人偶旗，沒有章節可進入 */
+
+/* 續篇面大節點（TABLE-ART-170）：J4＝三站位、V3＝四站位，蒸汽機械風格；孔位座標與主線圓盤相同 */
+.tbl-station[data-kind=hub][data-station=J4]{background-image:url('../../../assets/story/table/station-locked-j4.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=J4][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-j4.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=J4][data-state=done]{background-image:url('../../../assets/story/table/station-done-j4.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=J4] .hf-a{background-image:url('../../../assets/story/table/station-unlocked-j4.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=J4] .hf-b{background-image:url('../../../assets/story/table/station-done-j4.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=J4] .hf-e{background-image:url('../../../assets/story/table/station-unlocked-j4.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=V3]{background-image:url('../../../assets/story/table/station-locked-final.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=V3][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-final.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=V3][data-state=done]{background-image:url('../../../assets/story/table/station-done-final.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=V3] .hf-a{background-image:url('../../../assets/story/table/station-unlocked-final.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=V3] .hf-b{background-image:url('../../../assets/story/table/station-done-final.webp?v=a170')}
+.tbl-station[data-kind=hub][data-station=V3] .hf-e{background-image:url('../../../assets/story/table/station-unlocked-final.webp?v=a170')}
+
+/* 大節點（hub／coin）hover／focus 不放大，只微微提亮（與洞口節點一致） */
+.tbl-station[data-kind=hub]:not([aria-disabled=true]):not(:disabled):hover,.tbl-station[data-kind=hub]:focus-visible,.tbl-station[data-kind=hub][aria-disabled=true]:focus-visible,
+.tbl-station[data-kind=coin]:not([aria-disabled=true]):not(:disabled):hover,.tbl-station[data-kind=coin]:focus-visible,.tbl-station[data-kind=coin][aria-disabled=true]:focus-visible{transform:translate(-50%,-50%) scale(var(--d));outline:0;filter:brightness(1.1)}
+
+/* ---- 手機：直式＝總覽（整張桌盤縮進螢幕寬）↔ 點擊放大（可左右捲動、人偶移動時鏡頭跟隨）；橫放＝整張縮進螢幕高度 ---- */
+@media (max-width:640px) and (orientation:portrait){
+ .tbl-scroll{padding:var(--nd-sp-12) var(--nd-sp-8)}
+ .tbl-scroll[data-mz=fit] .tbl-table{min-width:0;width:100%}
+ .tbl-scroll[data-mz=fit]::after{content:"點桌盤放大查看";display:flex;align-items:center;width:max-content;min-height:44px;margin:var(--nd-sp-8) auto 0;padding:0 var(--nd-sp-16);border-radius:var(--nd-r-pill);background:#120e08cc;border:1px solid var(--nd-gold-line);font-size:var(--nd-fs-12);letter-spacing:.08em;color:var(--nd-gold-dim);pointer-events:none}
+ .tbl-scroll[data-mz=zoom]::after{content:"← 左右滑動 · 點此看全盤 →";display:flex;align-items:center;min-height:44px;padding:0 var(--nd-sp-16);font-size:var(--nd-fs-12);color:var(--nd-gold);pointer-events:auto;cursor:pointer}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .tbl-scroll{padding:var(--nd-sp-8)}
+ .tbl-table{min-width:0;width:min(100%,calc((100dvh - 32px) * 16 / 9))}
+ .tbl-scroll[data-scrollable=true]::after{display:none}
+}
+
+/* 全站按鈕的 44px 最小高（unified-art）不適用於桌盤節點／機關按鈕：縮成總覽時節點會被撐成直橢圓；放大後節點本來就 >44px */
+button.tbl-station.tbl-station.tbl-station,button.tbl-latch.tbl-latch.tbl-latch{min-height:0!important;min-width:0!important}

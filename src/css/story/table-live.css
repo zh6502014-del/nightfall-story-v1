@@ -1,0 +1,25 @@
+/* 自動產生，請勿手改：scripts/build-story-table-live.py。擋住 story.css 的 .story-shell button 洩漏（只給 story-table-live.html，須排在 table-map.css 之後）。 */
+.story-shell.story-shell button.tbl-station.tbl-station,.story-shell.story-shell button.tbl-latch.tbl-latch{box-shadow:none;text-align:center;border-width:0;padding:0}
+.story-shell.story-shell button.tbl-station{background:url('../../../assets/story/table/station-locked-normal.webp') center/100% 100% no-repeat}
+.story-shell.story-shell button.tbl-station[data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-normal.webp')}
+.story-shell.story-shell button.tbl-station[data-state=done]{background-image:url('../../../assets/story/table/station-done-normal.webp')}
+.story-shell.story-shell button.tbl-station[data-kind=hub]{background-image:url('../../../assets/story/table/station-locked-hub.webp')}
+.story-shell.story-shell button.tbl-station[data-kind=hub][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-hub.webp')}
+.story-shell.story-shell button.tbl-station[data-kind=hub][data-state=done]{background-image:url('../../../assets/story/table/station-done-hub.webp')}
+.story-shell.story-shell button.tbl-station[data-kind=coin]{background-image:url('../../../assets/story/table/station-locked-coin.webp')}
+.story-shell.story-shell button.tbl-station[data-kind=coin][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-coin.webp')}
+.story-shell.story-shell button.tbl-station[data-kind=coin][data-state=done]{background-image:url('../../../assets/story/table/station-done-coin.webp')}
+.story-shell.story-shell button.tbl-station[data-kind=coin][data-state=done][data-ending=night]{background-image:url('../../../assets/story/table/station-done-coin-night.webp')}
+.story-shell.story-shell button.tbl-station[data-rig]{background-image:none}
+.story-shell.story-shell button.tbl-latch{background:url('../../../assets/story/table/latch-ready.webp') center/100% 100% no-repeat}
+.story-shell.story-shell button.tbl-latch[data-state=locked],.story-shell.story-shell button.tbl-latch[data-state=hidden]{background-image:url('../../../assets/story/table/latch-pressed.webp')}
+.story-shell.story-shell button.tbl-latch[data-state=back]{background-image:url('../../../assets/story/table/latch-seq.webp')}
+.story-shell.story-shell button.tbl-latch.is-pressed,.story-shell.story-shell button.tbl-latch.is-pressed[data-state]{background-image:url('../../../assets/story/table/latch-pressed.webp')}
+.story-shell.story-shell button.tbl-station[data-kind=hub].tbl-hubflip-on{background-image:none!important}
+.story-shell.story-shell button.tbl-station[data-kind=coin].tbl-hubflip-on{background-image:none!important}
+.story-shell.story-shell button.tbl-station[data-kind=hub][data-station=J4]{background-image:url('../../../assets/story/table/station-locked-j4.webp?v=a170')}
+.story-shell.story-shell button.tbl-station[data-kind=hub][data-station=J4][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-j4.webp?v=a170')}
+.story-shell.story-shell button.tbl-station[data-kind=hub][data-station=J4][data-state=done]{background-image:url('../../../assets/story/table/station-done-j4.webp?v=a170')}
+.story-shell.story-shell button.tbl-station[data-kind=hub][data-station=V3]{background-image:url('../../../assets/story/table/station-locked-final.webp?v=a170')}
+.story-shell.story-shell button.tbl-station[data-kind=hub][data-station=V3][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-final.webp?v=a170')}
+.story-shell.story-shell button.tbl-station[data-kind=hub][data-station=V3][data-state=done]{background-image:url('../../../assets/story/table/station-done-final.webp?v=a170')}
