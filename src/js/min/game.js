@@ -325,6 +325,7 @@
       <li>新增職業「小丑」：職業卡「戲偶骰子」，對手出攻擊牌時，50% 傷害減半並反擊 1 點，50% 完全擋下並擲 4 面骰、依點數反擊；對手沒出攻擊牌則卡牌回到手上。</li>
       <li>修正洗牌：牌庫抽完重洗時只洗已用過的牌，手上的牌不會重複出現。</li>
       <li>大廳標題下新增版本號與版本資訊。</li>
+      <li>header 按鈕統一為 icon＋文字。</li>
     </ul></div></div>
   </div>`;NDDialog.overlay({id:"versionOverlay",className:"audio-overlay about-overlay",replace:"#versionOverlay",html:e,closeSelector:".audio-close",esc:!0,focus:".audio-close"})}function renderHome(){window.NDEnvironment?.leave(),app.innerHTML=`<main class="home-shell" aria-labelledby="home-title">
     <header class="home-top"><div class="home-brand"><span>NIGHTFALL DUEL</span><button type="button" class="home-version" onclick="showVersionInfo()" aria-label="版本資訊 V${NIGHTFALL_VERSION}"><span class="home-version-no">V${NIGHTFALL_VERSION}</span>ⓘ</button></div><div class="home-tools">${NDHeader.btn({kind:"about",cls:"home-audio",onclick:"showAbout()"})}${NDHeader.btn({kind:"audio",cls:"home-audio",onclick:"showAudioSettings()"})}</div></header>
