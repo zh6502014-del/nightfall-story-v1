@@ -23,3 +23,10 @@
 .story-shell.story-shell button.tbl-station[data-kind=hub][data-station=V3]{background-image:url('../../../assets/story/table/station-locked-final.webp?v=a170')}
 .story-shell.story-shell button.tbl-station[data-kind=hub][data-station=V3][data-state=open]{background-image:url('../../../assets/story/table/station-unlocked-final.webp?v=a170')}
 .story-shell.story-shell button.tbl-station[data-kind=hub][data-station=V3][data-state=done]{background-image:url('../../../assets/story/table/station-done-final.webp?v=a170')}
+
+/* 跨頁翻面（V1⇄V2）：新頁準備好之前一直顯示舊頁最後一幀，準備好後瞬間換上（不做淡入淡出）。
+   依 developer.chrome.com「Cross-document view transitions」：兩頁都要有 @view-transition。 */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation:none}
+::view-transition-old(root){display:none}
+::view-transition-new(root){animation:none}
