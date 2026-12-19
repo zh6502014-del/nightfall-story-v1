@@ -1,0 +1,196 @@
+/* Design tokens — single source for type, space, radius and palette values used by the UI modules. */
+/* Base type size: 1rem = 18px (user decision 2026-12-07; desktop 18px, phones 16px). Every --nd-fs-* below is in rem; the numbers in their names are the old px values at a 16px root, so --nd-fs-16 (1rem) is the 18px base on desktop and each step renders 1.125x its name there (16px base on phones: exactly its name). */
+:root{--nd-fs-root:18px}
+html{font-size:var(--nd-fs-root)}
+/* Phones (portrait <=700px wide, or landscape <=520px tall): base is 16px, which renders every --nd-fs-* at exactly its px name. */
+@media (max-width:700px),(orientation:landscape) and (max-height:520px){:root{--nd-fs-root:16px}}
+:root{
+  --nd-font:"Noto Serif TC",serif;
+  /* type scale (px) */
+  --nd-fs-7:.4375rem;
+  --nd-fs-8:.5rem;
+  --nd-fs-9:.5625rem;
+  --nd-fs-10:.625rem;
+  --nd-fs-11:.6875rem;
+  --nd-fs-12:.75rem;
+  --nd-fs-13:.8125rem;
+  --nd-fs-14:.875rem;
+  --nd-fs-15:.9375rem;
+  --nd-fs-16:1rem;
+  --nd-fs-17:1.0625rem;
+  --nd-fs-18:1.125rem;
+  --nd-fs-20:1.25rem;
+  --nd-fs-22:1.375rem;
+  --nd-fs-24:1.5rem;
+  --nd-fs-28:1.75rem;
+  --nd-fs-30:1.875rem;
+  --nd-fs-38:2.375rem;
+  /* spacing scale (px) */
+  --nd-sp-4:4px;
+  --nd-sp-8:8px;
+  --nd-sp-12:12px;
+  --nd-sp-16:16px;
+  --nd-sp-20:20px;
+  --nd-sp-24:24px;
+  /* radius scale */
+  --nd-r-2:2px;
+  --nd-r-3:3px;
+  --nd-r-4:4px;
+  --nd-r-6:6px;
+  --nd-r-8:8px;
+  --nd-r-10:10px;
+  --nd-r-12:12px;
+  --nd-r-14:14px;
+  --nd-r-18:18px;
+  --nd-r-pill:999px;
+  --nd-r-round:50%;
+  /* palette */
+  --nd-black:#000;
+  --nd-gold:#d8b36a;
+  --nd-gold-a045:rgba(216,179,106,.045);
+  --nd-gold-a08:rgba(216,179,106,.08);
+  --nd-gold-a10:rgba(216,179,106,.10);
+  --nd-gold-dim:#a78d58;
+  --nd-gold-hi:#e5c47b;
+  --nd-gold-line:#a58a5666;
+  --nd-gold-pale:#f5dca1;
+  /* 排位／大廳文字與面板色（2026-12-15） */
+  --nd-text:#e8e4d4;
+  --nd-text-soft:#d7cfba;
+  --nd-text-muted:#9aa79a;
+  --nd-panel:#0b1c22;
+  --nd-panel-deep:#071114;
+  --nd-gold-deep:#756342;
+  --nd-lose:#e0714f;
+  --nd-crystal-glow:#9fc0ff99;
+  --nd-crystal-glow-lo:#9fc0ff77;
+  --nd-crystal-glow-hi:#d6e4ffcc;
+  --nd-gold-wash:#ead7a310;
+  --nd-gold-wash-2:#e8d3a31a;
+  --nd-green:#20392f;
+  --nd-green-deep:#10261f;
+  --nd-ink-20:#0003;
+  --nd-ink-27:#0004;
+  --nd-ink-33:#0005;
+  --nd-ink-40:#0006;
+  --nd-ink-47:#0007;
+  --nd-ink-53:#0008;
+  --nd-ink-60:#0009;
+  --nd-ink-67:#000a;
+  --nd-ink-73:#000b;
+  --nd-ink-80:#000c;
+  --nd-ink-a28:rgba(0,0,0,.28);
+  --nd-line:#343a45;
+  --nd-line-2:#3a404b;
+  --nd-surface:#11141a;
+  --nd-surface-2:#171a21;
+  --nd-white:#fff;
+  --nd-white-a02:rgba(255,255,255,.018);
+  /* 續篇支線（蒸汽）：黃銅、餘燼、蒸汽、羊皮紙文字 */
+  --nd-brass:#b8913d;
+  --nd-brass-deep:#8a7440;
+  --nd-brass-shade:#2a2216;
+  --nd-ember:#c8553d;
+  --nd-ember-hi:#e58a73;
+  --nd-steam:#8fd0e8;
+  --nd-parchment:#e8d8a8;
+  --nd-parchment-dim:#cdbf94;
+  --nd-slate:#637773;
+  --nd-gold-a25:rgba(216,179,106,.25);
+  --nd-gold-a50:rgba(216,179,106,.5);
+  --nd-gold-a70:rgba(216,179,106,.7);
+  /* 逃脫房守衛小地圖（mm）、警報光、J9 蜘蛛衝出演出（2026-12-02，值與原本寫死的完全相同） */
+  --nd-mm-bg:#000d;
+  --nd-mm-room-fill:#d8c28a24;
+  --nd-mm-room-line:#9a7d44;
+  --nd-mm-door:#c8a24a;
+  --nd-mm-text:#d8c28a;
+  --nd-mm-label:#c9b88c;
+  --nd-mm-gear:#ffd98a;
+  --nd-mm-cone-fill:rgba(224,56,42,.3);
+  --nd-mm-cone-line:rgba(255,130,110,.75);
+  --nd-mm-guard:#e0382a;
+  --nd-mm-guard-line:#fff1e6;
+  --nd-mm-player:#3fbf5a;
+  --nd-mm-player-line:#eaffef;
+  --nd-mm-bar-line:#5a4a28;
+  --nd-mm-alert:#ffb4a4;
+  --nd-er-unlock-bg:#000b;
+  --nd-er-unlock-ring:#ffd98a;
+  --nd-er-unlock-track:rgba(255,255,255,.22);
+  --nd-er-gcu-bg:#050403; --nd-er-gcu-flash:#fff6e0; --nd-er-gcu-eye:#d8372b; --nd-er-gcu-eye-glow:#b3150d;
+  --nd-alarm-glow:rgba(255,80,60,.9);
+  --nd-spider-line-a:rgba(214,226,214,.2);
+  --nd-spider-line-b:rgba(214,226,214,.14);
+  --nd-spider-dust-a:rgba(156,132,98,.8);
+  --nd-spider-dust-b:rgba(112,94,68,.4);
+  --nd-spider-chunk:#7c6b52;
+  --nd-spider-shadow:rgba(3,8,6,.72);
+  --nd-spider-puff:rgba(150,128,96,.62);
+  --nd-j11fx-dark:rgba(2,6,5,.96);
+  --nd-j11fx-flash:rgba(255,236,190,.55);
+  --nd-j11fx-glint:rgba(190,235,215,.6);
+  --nd-j11fx-glow:rgba(255,168,70,.55);
+  --nd-j11fx-sheen:rgba(190,230,210,.07);
+  --nd-j11fx-speck:rgba(230,210,160,.8);
+  --nd-j11fx-gear-shadow:rgba(0,0,0,.6);
+  --nd-film-bg:#050403;
+  --nd-film-text:#f3e6c8;
+  --nd-film-cream:#f7ecd2;
+  --nd-film-gold:#e0b86a;
+  --nd-film-btn-bg:#0a08058c;
+  --nd-film-btn-hover:#3c2a12bf;
+  /* 升降台登場（story-battle-fx.js lift） */
+  --nd-lift-void:#020303;
+  --nd-lift-void-warm:#0d0603;
+  --nd-lift-glow-a:#ffc46bd9;
+  --nd-lift-glow-b:#ff7a2e66;
+  --nd-lift-ember:#ff8a3a;
+  --nd-lift-ember-40:#ff8a3a66;
+  --nd-lift-edge:#1b1608;
+  --nd-lift-brass-hi:#e0cb91;
+  --nd-lift-brass-mid:#9a8147;
+  --nd-lift-brass-lo:#4a3d22;
+  --nd-lift-steel-dark:#2b2d2c;
+  --nd-lift-steel-light:#c8cdc9;
+  --nd-lift-frame:#6b5a35;
+  --nd-lift-hazard:#d9b13a;
+  --nd-lift-hazard-dark:#1d1a12;
+  --nd-lift-door-edge:#14110a;
+  --nd-lift-steam-a:#eef1ecd9;
+  --nd-lift-steam-b:#b9c2baa0;
+  --nd-lift-spark:#ffd27a;
+  --nd-lift-shine:#ffffff66;
+  --nd-lift-shine-weak:#ffffff44;
+}
+
+/* 桌盤選單（tbl-*）與匠師測試站（artisan-*）專用色票：原本寫死在各自 CSS 裡的色碼，改成 token 集中管理 */
+:root{
+  --nd-at-b3975c:#b3975c;
+  --nd-at-d38a3a:#d38a3a;
+  --nd-at-d6b66d:#d6b66d;
+  --nd-at-rgba-0-0-0-45:rgba(0,0,0,.45);
+  --nd-at-rgba-214-182-109-12:rgba(214,182,109,.12);
+  --nd-at-rgba-214-182-109-24:rgba(214,182,109,.24);
+  --nd-at-rgba-9-9-11-82:rgba(9,9,11,.82);
+  --nd-tbl-010302:#010302;
+  --nd-tbl-010603:#010603;
+  --nd-tbl-020101:#020101;
+  --nd-tbl-050302:#050302;
+  --nd-tbl-060302:#060302;
+  --nd-tbl-0a1a10:#0a1a10;
+  --nd-tbl-0c0d10:#0c0d10;
+  --nd-tbl-120e08cc:#120e08cc;
+  --nd-tbl-17100a:#17100a;
+  --nd-tbl-1a120b:#1a120b;
+  --nd-tbl-1b140d:#1b140d;
+  --nd-tbl-1d3a27:#1d3a27;
+  --nd-tbl-3f2b1b:#3f2b1b;
+  --nd-tbl-4a3220:#4a3220;
+  --nd-tbl-573b26:#573b26;
+  --nd-tbl-c4d79c:#c4d79c;
+  --nd-tbl-e5c47b26:#e5c47b26;
+  --nd-tbl-e5c47b2e:#e5c47b2e;
+  --nd-tbl-e5c47b30:#e5c47b30;
+  --nd-tbl-ffffff14:#ffffff14;
+}
