@@ -2,7 +2,7 @@
    - /assets/ media: cache-first; a file is re-checked (conditional request) at most once per service-worker lifetime and not at all within 30 min of its last fetch, so replaced art still arrives.
    - Pages (HTML): network-first; the cached copy is used when offline or when the network has not answered within 2.5 s.
    - src/ JS/CSS and the manifest: cached by full URL (their ?v= changes when content changes), so the app opens offline. */
-const CACHE = 'nd-v1-assets-art-canon-20261014';
+const CACHE = 'nd-v1-assets-art-regen-20261219';
 const SHELL = 'nd-v1-shell-20261118b';
 const SHELL_PRECACHE = ['./', 'index.html', 'manifest.webmanifest'];
 const revalidated = new Set();
