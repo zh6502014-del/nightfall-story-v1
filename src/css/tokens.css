@@ -194,3 +194,8 @@ html{font-size:var(--nd-fs-root)}
   --nd-tbl-e5c47b30:#e5c47b30;
   --nd-tbl-ffffff14:#ffffff14;
 }
+
+/* 降魔師（exorcist-*）專用色票 */
+:root{
+  --nd-exorcist-spirit:#6fd0c0;
+}
