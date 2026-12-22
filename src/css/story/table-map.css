@@ -9,12 +9,16 @@
 .tbl-table{position:relative;width:min(100%,1320px);min-width:880px;margin:0 auto;aspect-ratio:16/9;transform-style:preserve-3d}
 .tbl-face{position:absolute;inset:0;container-type:inline-size;border-radius:.8cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
  background:var(--nd-tbl-1a120b) center/100% 100% no-repeat;box-shadow:0 2.4cqw 4.4cqw var(--nd-ink-80)}
-.tbl-face[data-face=main]{background-image:url('../../../assets/story/table/table-main.webp')}
-.tbl-face[data-face=seq]{background-image:url('../../../assets/story/table/table-seq.webp')}
+.tbl-face[data-face=main]{background-image:url('../../../assets/story/table/table-main.webp'),url('data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASooABcAPt1YpEyopSOiNVgIARAbiWIArDNMQi9H3xOpclojRKmi3jjd8cAAAP7s24x5pDYLFbiuz5E8GTb9C4JAu2y63FLzGIC0b1PyF1GL0mBWEIapWXy/rGLOQG0RbpCGgAqsAY+lnFk3wTxL1ndJFlUMPq4jnZm1XU0Zs7qystsSA2XMbkNdCbjqG9L/1y3xEyi3zxrzhL3Uv6AAAA==')}
+.tbl-face[data-face=seq]{background-image:url('../../../assets/story/table/table-seq.webp'),url('data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACwBACdASooABcAPt1ep02opSOiMBVaqRAbiUAW9wEiAkQTamUM913Z6prqDJWYAP7s24x50KWWH52l8W65d6enR2aW4IQtWoo6IfGl14kkisGCJ6GBjKHSZQgXZ/DM97s+yrynqfHcXgX7us+1wlAv9aUlm04vvtk1XaWCbK/QgBTfspW6LEbGA+IA8VL13QW5Q1N4P9I2KYCYt3M3HU2zaSfBckse5lvRZecCLv8OnUfLNS9ZLcv4mZgAAA==')}
 .tbl-back{transform:rotateY(180deg);filter:brightness(.92)}
 .tbl-back .tbl-station{pointer-events:none}
 /* 背面翻桌時才看得到：正面的圖到齊前不畫，背面的底圖／棋子就不會搶下載（story-table.js 在 load 後或按下機關時加 is-backready） */
 .tbl-table:not(.is-backready) .tbl-back{display:none}
+/* 桌子中央的載入進度：首次進站與翻面等待共用（NDStoryTable.progress） */
+.tbl-progress{position:fixed;z-index:60;box-sizing:border-box;width:220px;margin-left:-110px;padding:var(--nd-sp-12) var(--nd-sp-16);transform:translateY(-50%);border:1px solid var(--nd-gold-a50);border-radius:var(--nd-r-10);background:var(--nd-tbl-120e08cc);color:var(--nd-parchment);font-size:var(--nd-fs-13);text-align:center;pointer-events:none;transition:opacity .3s}
+.tbl-progress.is-done{opacity:0}
+.tbl-progress i{display:block;height:3px;margin-top:var(--nd-sp-8);border-radius:var(--nd-r-3);background:linear-gradient(90deg,var(--nd-gold),var(--nd-gold-hi)) left/var(--p,0%) 100% no-repeat var(--nd-surface-2);transition:background-size .25s}
 .tbl-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
 /* ---------- Recessed channels cut into the felt (never coloured: dark cut, lit lip lower-right, shade on the upper-left wall) ---------- */
