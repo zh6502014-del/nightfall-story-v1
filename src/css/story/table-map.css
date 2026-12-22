@@ -13,6 +13,8 @@
 .tbl-face[data-face=seq]{background-image:url('../../../assets/story/table/table-seq.webp')}
 .tbl-back{transform:rotateY(180deg);filter:brightness(.92)}
 .tbl-back .tbl-station{pointer-events:none}
+/* 背面翻桌時才看得到：正面的圖到齊前不畫，背面的底圖／棋子就不會搶下載（story-table.js 在 load 後或按下機關時加 is-backready） */
+.tbl-table:not(.is-backready) .tbl-back{display:none}
 .tbl-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
 /* ---------- Recessed channels cut into the felt (never coloured: dark cut, lit lip lower-right, shade on the upper-left wall) ---------- */
