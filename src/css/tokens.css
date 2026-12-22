@@ -43,6 +43,7 @@ html{font-size:var(--nd-fs-root)}
   --nd-r-14:14px;
   --nd-r-18:18px;
   --nd-r-pill:999px;
+  --nd-r-btn:var(--nd-r-4);/* 所有按鈕的圓角 */
   --nd-r-round:50%;
   /* palette */
   --nd-black:#000;
