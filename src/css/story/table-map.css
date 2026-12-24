@@ -16,9 +16,10 @@
 /* 背面翻桌時才看得到：正面的圖到齊前不畫，背面的底圖／棋子就不會搶下載（story-table.js 在 load 後或按下機關時加 is-backready） */
 .tbl-table:not(.is-backready) .tbl-back{display:none}
 /* 桌子中央的載入進度：首次進站與翻面等待共用（NDStoryTable.progress） */
-.tbl-progress{position:fixed;z-index:60;box-sizing:border-box;width:220px;margin-left:-110px;padding:var(--nd-sp-12) var(--nd-sp-16);transform:translateY(-50%);border:1px solid var(--nd-gold-a50);border-radius:var(--nd-r-10);background:var(--nd-tbl-120e08cc);color:var(--nd-parchment);font-size:var(--nd-fs-13);text-align:center;pointer-events:none;transition:opacity .3s}
+.tbl-progress{position:fixed;z-index:60;box-sizing:border-box;width:220px;margin-left:-110px;padding:var(--nd-sp-12) var(--nd-sp-16);transform:translateY(-50%);border:1px solid var(--nd-brass);border-radius:var(--nd-r-10);background:var(--nd-tbl-17100a);color:var(--nd-parchment);font-size:var(--nd-fs-13);font-variant-numeric:tabular-nums;text-align:center;pointer-events:none;transition:opacity .3s}
 .tbl-progress.is-done{opacity:0}
-.tbl-progress i{display:block;height:3px;margin-top:var(--nd-sp-8);border-radius:var(--nd-r-3);background:linear-gradient(90deg,var(--nd-gold),var(--nd-gold-hi)) left/var(--p,0%) 100% no-repeat var(--nd-surface-2);transition:background-size .25s}
+/* 進度條本體用元件庫的 .sq-meter（sidequest-kit.css），這裡只定間距 */
+.tbl-progress .sq-meter{margin-top:var(--nd-sp-8)}
 .tbl-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
 /* ---------- Recessed channels cut into the felt (never coloured: dark cut, lit lip lower-right, shade on the upper-left wall) ---------- */
