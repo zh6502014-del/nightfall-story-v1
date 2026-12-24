@@ -45,6 +45,7 @@ html{font-size:var(--nd-fs-root)}
   --nd-r-pill:999px;
   --nd-r-btn:var(--nd-r-4);/* 所有按鈕的圓角 */
   --nd-r-round:50%;
+  --nd-overlay-w:720px;/* 所有設定／規則／關於／紀錄浮層的桌機寬度 */
   /* palette */
   --nd-black:#000;
   --nd-gold:#d8b36a;
@@ -129,6 +130,7 @@ html{font-size:var(--nd-fs-root)}
   --nd-spider-shadow:rgba(3,8,6,.72);
   --nd-spider-puff:rgba(150,128,96,.62);
   --nd-j11fx-dark:rgba(2,6,5,.96);
+  --nd-fx-hold:#030706;
   --nd-j11fx-flash:rgba(255,236,190,.55);
   --nd-j11fx-glint:rgba(190,235,215,.6);
   --nd-j11fx-glow:rgba(255,168,70,.55);
@@ -199,4 +201,5 @@ html{font-size:var(--nd-fs-root)}
 /* 降魔師（exorcist-*）專用色票 */
 :root{
   --nd-exorcist-spirit:#6fd0c0;
+  --nd-hunter-leaf:#7fa35a;   /* 叢林獵人・出牌場景光 */
 }

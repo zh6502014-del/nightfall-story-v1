@@ -243,10 +243,17 @@ button.tbl-station.tbl-station.tbl-station.tbl-station.tbl-station.tbl-station{b
  .tbl-scroll[data-mz=zoom]::after{content:"← 左右滑動 · 點此看全盤 →";display:flex;align-items:center;min-height:44px;padding:0 var(--nd-sp-16);font-size:var(--nd-fs-12);color:var(--nd-gold);pointer-events:auto;cursor:pointer}
 }
 @media (orientation:landscape) and (max-height:520px){
- .tbl-scroll{padding:var(--nd-sp-8)}
- .tbl-table{min-width:0;width:min(100%,calc((100dvh - 32px) * 16 / 9))}
+ .tbl-scroll{width:fit-content;max-width:100%;margin:var(--nd-sp-4) auto 0;padding:var(--nd-sp-4) var(--nd-sp-8)}
+ .tbl-table{min-width:0;width:calc((100dvh - 80px) * 16 / 9)}
+ .tbl-station::after{content:"";position:absolute;inset:min(0px,calc((100% - 44px) / 2))}
  .tbl-scroll[data-scrollable=true]::after{display:none}
 }
 
 /* 全站按鈕的 44px 最小高（unified-art）不適用於桌盤節點／機關按鈕：縮成總覽時節點會被撐成直橢圓；放大後節點本來就 >44px */
 button.tbl-station.tbl-station.tbl-station,button.tbl-latch.tbl-latch.tbl-latch{min-height:0!important;min-width:0!important}
+/* 桌機（2026-12-24）：桌盤寬度依視窗高度縮放，第一屏就看到整張桌子 */
+@media (min-width:1001px) and (min-height:521px){
+ .tbl-scroll{box-sizing:border-box;width:min(100%,calc((100dvh - 212px) * 16 / 9 + 32px));margin:0 auto;padding-block:var(--nd-sp-12)}
+ .tbl-table{min-width:0;width:100%}
+ .tbl-scroll[data-scrollable=true]::after{display:none}
+}
