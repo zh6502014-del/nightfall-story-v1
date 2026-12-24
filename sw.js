@@ -59,10 +59,33 @@ async function shell(req) {
   return res;
 }
 
+// Images and fonts: a mobile connection can hang without failing. No data for HEDGE_MS -> request a second copy (no-store: Chrome queues
+// same-URL requests behind the stuck one otherwise); the first complete copy wins. A failed request is retried once. Slow-but-moving ones are left alone.
+const HEDGE_MS = 4000;
+function pull(key) {
+  return new Promise((ok, no) => {
+    const live = new Set();
+    let timer, tries = 0, over = false;
+    const settle = (fn, v) => { if (over) return; over = true; clearTimeout(timer); live.forEach(c => c.abort()); fn(v); };
+    const alive = () => { clearTimeout(timer); if (!over && tries < 2) timer = setTimeout(start, HEDGE_MS); };
+    async function start() {
+      const ac = new AbortController(); live.add(ac); tries++; alive();
+      try {
+        const res = await fetch(key, { cache: tries > 1 ? 'no-store' : 'no-cache', signal: ac.signal }), parts = [];
+        if (res.body) for (const rd = res.body.getReader(); ;) { alive(); const { done, value } = await rd.read(); if (done) break; parts.push(value); }
+        live.delete(ac);
+        const headers = new Headers(res.headers); headers.delete('content-encoding'); headers.delete('content-length');
+        settle(ok, new Response(parts.length ? new Blob(parts) : null, { status: res.status, statusText: res.statusText, headers }));
+      } catch (e) { live.delete(ac); if (over) return; if (tries < 2) start(); else if (!live.size) settle(no, e); }
+    }
+    start();
+  });
+}
+
 async function fromNetwork(key, cache) {
   // 'no-cache' = conditional request (ETag/If-None-Match): an unchanged file costs a tiny 304 instead of a full re-download,
   // which matters on GitHub Pages because this worker restarts often and forgets `revalidated`.
-  const res = await fetch(key, { cache: 'no-cache' });
+  const res = /\.(webp|png|jpe?g|svg|woff2)$/i.test(key) ? await pull(key) : await fetch(key, { cache: 'no-cache' });
   if (res.ok && res.status === 200) { try { await cache.put(key, res.clone()); } catch (e) { /* quota */ } }
   return res;
 }
