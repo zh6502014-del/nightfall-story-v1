@@ -18,8 +18,8 @@
 /* 桌子中央的載入進度：首次進站與翻面等待共用（NDStoryTable.progress） */
 .tbl-progress{position:fixed;z-index:60;box-sizing:border-box;width:220px;margin-left:-110px;padding:var(--nd-sp-12) var(--nd-sp-16);transform:translateY(-50%);border:1px solid var(--nd-brass);border-radius:var(--nd-r-10);background:var(--nd-tbl-17100a);color:var(--nd-parchment);font-size:var(--nd-fs-13);font-variant-numeric:tabular-nums;text-align:center;pointer-events:none;transition:opacity .3s}
 .tbl-progress.is-done{opacity:0}
-/* 進度條本體用元件庫的 .sq-meter（sidequest-kit.css），這裡只定間距 */
-.tbl-progress .sq-meter{margin-top:var(--nd-sp-8)}
+/* 進度條本體用開場載入畫面的 .nd-loading-bar（preloader.css），這裡只定間距 */
+.tbl-progress .nd-loading-bar{margin-top:var(--nd-sp-8)}
 .tbl-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
 /* ---------- Recessed channels cut into the felt (never coloured: dark cut, lit lip lower-right, shade on the upper-left wall) ---------- */
